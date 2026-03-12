@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon BA Project — Fulfilment Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amazon-orange: #FF9900;
+    --amazon-dark:   #131921;
+    --amazon-navy:   #0F1B2D;
+    --amazon-blue:   #146EB4;
+    --amazon-light:  #232F3E;
+    --accent-green:  #00A650;
+    --accent-red:    #CC0C39;
+    --text-primary:  #F0F2F5;
+    --text-secondary:#8B96A5;
+    --text-dim:      #4A5568;
+    --border:        rgba(255,153,0,0.15);
+    --card-bg:       rgba(15,27,45,0.8);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--amazon-dark);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,153,0,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 30%, rgba(20,110,180,0.12) 0%, transparent 60%),
+      linear-gradient(180deg, #0A1118 0%, #131921 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,153,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,153,0,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes gridPulse {
+    0%,100% { opacity:0.4; }
+    50%      { opacity:1; }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,153,0,0.1);
+    border: 1px solid rgba(255,153,0,0.3);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amazon-orange);
+    margin-bottom: 32px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-badge span { width:6px; height:6px; border-radius:50%; background:var(--amazon-orange); animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 110px);
+    line-height: 0.92;
+    text-align: center;
+    letter-spacing: 2px;
+    animation: fadeDown 0.6s 0.1s ease both;
+    max-width: 900px;
+  }
+
+  .hero-title .line1 { display:block; color: var(--text-primary); }
+  .hero-title .line2 { display:block; color: var(--amazon-orange); }
+  .hero-title .line3 { display:block; color: var(--amazon-blue); font-size: 60%; letter-spacing: 8px; margin-top: 8px; }
+
+  .hero-sub {
+    margin-top: 28px;
+    max-width: 620px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  .hero-vision {
+    margin-top: 40px;
+    background: rgba(255,153,0,0.05);
+    border: 1px solid rgba(255,153,0,0.2);
+    border-left: 4px solid var(--amazon-orange);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 28px;
+    max-width: 680px;
+    animation: fadeDown 0.6s 0.3s ease both;
+  }
+
+  .hero-vision .label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amazon-orange);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .hero-vision .quote {
+    font-size: 15px;
+    color: var(--text-primary);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 52px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 0.6s 0.4s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--amazon-orange);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── SECTION ──────────────────────────────────────────── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--amazon-orange);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  /* ── CARDS ────────────────────────────────────────────── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--amazon-orange), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,153,0,0.35);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+  }
+
+  .card-body {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── BA ROLE SECTION ──────────────────────────────────── */
+  .ba-section {
+    background: linear-gradient(135deg, #0F1B2D 0%, #131921 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .ba-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { gap: 24px; }
+  }
+
+  .ba-left .big-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    line-height: 0.85;
+    color: rgba(255,153,0,0.06);
+    letter-spacing: -2px;
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    pointer-events: none;
+  }
+
+  .responsibility-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .responsibility-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 20px;
+    background: rgba(255,153,0,0.03);
+    border: 1px solid rgba(255,153,0,0.08);
+    border-radius: 12px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .responsibility-item:hover {
+    background: rgba(255,153,0,0.06);
+    border-color: rgba(255,153,0,0.2);
+  }
+
+  .resp-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--amazon-orange);
+    line-height: 1;
+    min-width: 36px;
+  }
+
+  .resp-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+
+  .resp-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ── DELIVERABLES ─────────────────────────────────────── */
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .deliverable {
+    background: rgba(20,110,180,0.08);
+    border: 1px solid rgba(20,110,180,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .deliverable:hover {
+    transform: translateY(-3px);
+    border-color: rgba(20,110,180,0.5);
+  }
+
+  .deliverable-icon { font-size: 24px; margin-bottom: 12px; }
+  .deliverable-title { font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+  .deliverable-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── METRICS ──────────────────────────────────────────── */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .metric-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── TIMELINE ─────────────────────────────────────────── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--amazon-orange), var(--amazon-blue), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+    padding-left: 24px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -28px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--amazon-orange);
+    border: 2px solid var(--amazon-dark);
+    box-shadow: 0 0 0 4px rgba(255,153,0,0.15);
+  }
+
+  .timeline-phase {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amazon-orange);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+
+  .timeline-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,153,0,0.1);
+    color: var(--amazon-orange);
+    border: 1px solid rgba(255,153,0,0.2);
+  }
+
+  .tag.blue {
+    background: rgba(20,110,180,0.1);
+    color: #60A5FA;
+    border-color: rgba(20,110,180,0.2);
+  }
+
+  .tag.green {
+    background: rgba(0,166,80,0.1);
+    color: #4ADE80;
+    border-color: rgba(0,166,80,0.2);
+  }
+
+  /* ── IMPACT SECTION ───────────────────────────────────── */
+  .impact-section {
+    background:
+      radial-gradient(ellipse 60% 80% at 100% 50%, rgba(255,153,0,0.05) 0%, transparent 60%),
+      linear-gradient(135deg, #0A1118 0%, #131921 100%);
+    border-top: 1px solid var(--border);
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 768px) {
+    .impact-grid { grid-template-columns: 1fr; }
+  }
+
+  .impact-cell {
+    background: var(--amazon-dark);
+    padding: 32px;
+    transition: background 0.2s;
+  }
+
+  .impact-cell:hover { background: #0F1B2D; }
+
+  .impact-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .impact-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  .impact-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────── */
+  .footer {
+    background: #0A1118;
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--amazon-orange);
+    margin-bottom: 8px;
+  }
+
+  .footer-role {
+    font-size: 13px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+  }
+
+  .footer-note {
+    margin-top: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── DIVIDER ──────────────────────────────────────────── */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ── PRINCIPLE PILLS ──────────────────────────────────── */
+  .principles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .principle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255,153,0,0.05);
+    border: 1px solid rgba(255,153,0,0.15);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: background 0.2s;
+  }
+
+  .principle:hover { background: rgba(255,153,0,0.1); }
+  .principle-dot { width:6px; height:6px; border-radius:50%; background: var(--amazon-orange); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-badge">
+    <span></span>
+    Business Analyst Portfolio Project
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line1">Fulfilment</span>
+    <span class="line2">Intelligence</span>
+    <span class="line3">Platform — Amazon Operations</span>
+  </h1>
+
+  <p class="hero-sub">
+    A Business Analyst-led transformation project improving Amazon's fulfilment
+    centre operations through data-driven process redesign, real-time KPI dashboards,
+    and predictive capacity planning — aligned to Amazon's core mission.
+  </p>
+
+  <div class="hero-vision">
+    <div class="label">🎯 Amazon's Current Mission & Vision (2026)</div>
+    <div class="quote">
+      <strong style="color:var(--amazon-orange)">"To be Earth's most customer-centric company"</strong>
+      — guided by Customer Obsession, Passion for Invention,
+      Commitment to Operational Excellence, and Long-Term Thinking.
+      <br><br>
+      Mission: <em>"To make customers' lives better and easier every day by relentlessly
+      inventing on their behalf."</em>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-val">£2.4M</div>
+      <div class="stat-label">Projected Annual Saving</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">35%</div>
+      <div class="stat-label">SLA Breach Reduction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">12wk</div>
+      <div class="stat-label">Delivery Timeline</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">6</div>
+      <div class="stat-label">BA Deliverables</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     PROJECT OVERVIEW
+════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-label">Project Overview</div>
+  <h2 class="section-title">The Problem We're Solving</h2>
+  <p class="section-desc">
+    Amazon's UK fulfilment centres face three compounding operational failures during
+    peak periods — directly threatening the customer promise of fast, accurate delivery.
+  </p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon" style="background:rgba(204,12,57,0.1);">⚡</div>
+      <div class="card-title">SLA Breaches During Peak</div>
+      <div class="card-body">
+        During Prime Day and Q4 peak periods, 18% of orders miss SLA targets due to
+        capacity misalignment between incoming volume forecasts and staffing levels.
+        This directly violates Amazon's customer promise and drives refund costs.
+      </div>
+      <span class="card-tag" style="background:rgba(204,12,57,0.1);color:#F87171;border:1px solid rgba(204,12,57,0.2);">High Severity</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" style="background:rgba(255,153,0,0.1);">📊</div>
+      <div class="card-title">Fragmented Reporting Systems</div>
+      <div class="card-body">
+        Operations Managers use 7 separate spreadsheets and 3 disconnected tools
+        to track pick rates, defect rates, and throughput — creating a 4-hour daily
+        reporting overhead and inconsistent KPI definitions across shifts.
+      </div>
+      <span class="card-tag" style="background:rgba(255,153,0,0.1);color:var(--amazon-orange);border:1px solid rgba(255,153,0,0.2);">Medium Severity</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" style="background:rgba(20,110,180,0.1);">🔄</div>
+      <div class="card-title">Inefficient Labour Allocation</div>
+      <div class="card-body">
+        No real-time visibility into station-level throughput means shift managers
+        reactively redeploy associates — 23 minutes average response lag. Predictive
+        modelling could eliminate reactive redeployment entirely.
+      </div>
+      <span class="card-tag" style="background:rgba(20,110,180,0.1);color:#60A5FA;border:1px solid rgba(20,110,180,0.2);">Opportunity</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     AMAZON VISION ALIGNMENT
+════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-label">Strategic Alignment</div>
+  <h2 class="section-title">How This Maps to Amazon's 4 Principles</h2>
+  <p class="section-desc">
+    Every project workstream is anchored to one of Amazon's four guiding principles —
+    ensuring this project delivers against the company's long-term strategic mission.
+  </p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon" style="background:rgba(255,153,0,0.1); font-size:18px;">👤</div>
+      <div class="card-title">Customer Obsession</div>
+      <div class="card-body">
+        Reducing SLA breaches by 35% directly protects the delivery promise made to
+        every Amazon customer. Every process improvement in this project is evaluated
+        first by its customer impact — not cost savings.
+      </div>
+      <div class="principles">
+        <span class="principle"><span class="principle-dot"></span>SLA Compliance</span>
+        <span class="principle"><span class="principle-dot"></span>Delivery Promise</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" style="background:rgba(20,110,180,0.1); font-size:18px;">💡</div>
+      <div class="card-title">Passion for Invention</div>
+      <div class="card-body">
+        Replacing 7 spreadsheets with a single real-time Power BI intelligence platform
+        and introducing predictive capacity modelling using historical throughput data
+        — inventing a smarter way to run operations.
+      </div>
+      <div class="principles">
+        <span class="principle"><span class="principle-dot"></span>Power BI Platform</span>
+        <span class="principle"><span class="principle-dot"></span>Predictive Models</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" style="background:rgba(0,166,80,0.1); font-size:18px;">⚙️</div>
+      <div class="card-title">Operational Excellence</div>
+      <div class="card-body">
+        Standardising KPI definitions, consolidating reporting tooling, and eliminating
+        4 hours of daily manual reporting overhead — building the operational foundation
+        for sustainable, scalable excellence.
+      </div>
+      <div class="principles">
+        <span class="principle"><span class="principle-dot"></span>Process Standardisation</span>
+        <span class="principle"><span class="principle-dot"></span>Efficiency Gains</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" style="background:rgba(139,101,8,0.2); font-size:18px;">📅</div>
+      <div class="card-title">Long-Term Thinking</div>
+      <div class="card-body">
+        Building a scalable data architecture that grows with Amazon's fulfilment
+        network — not a one-site fix but a replicable framework deployable across
+        all UK fulfilment centres within 18 months.
+      </div>
+      <div class="principles">
+        <span class="principle"><span class="principle-dot"></span>Scalable Architecture</span>
+        <span class="principle"><span class="principle-dot"></span>18-Month Roadmap</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     BA ROLE
+════════════════════════════════════════════════════════ -->
+<section class="ba-section">
+  <div class="section" style="padding-top:80px; padding-bottom:80px;">
+    <div class="section-label">The BA's Role</div>
+    <h2 class="section-title">What the Business Analyst Owns</h2>
+    <p class="section-desc">
+      The BA is the critical bridge between Operations leadership, Data Engineering,
+      and the Technology teams — owning the full requirements lifecycle from discovery
+      to UAT sign-off.
+    </p>
+
+    <div class="ba-grid">
+      <div class="ba-left">
+        <ul class="responsibility-list">
+
+          <li class="responsibility-item">
+            <div class="resp-num">01</div>
+            <div>
+              <div class="resp-title">Discovery & As-Is Analysis</div>
+              <div class="resp-body">Lead stakeholder workshops with Shift Managers, Operations Directors, and Data Engineering — mapping current-state workflows in Visio, documenting 7 existing reporting tools, and quantifying inefficiency impact through data analysis.</div>
+            </div>
+          </li>
+
+          <li class="responsibility-item">
+            <div class="resp-num">02</div>
+            <div>
+              <div class="resp-title">Requirements Elicitation & BRD Authoring</div>
+              <div class="resp-body">Elicit, document, validate, and manage business requirements — producing a formal BRD, FRS, and Requirements Traceability Matrix (RTM) in Confluence, ensuring every business need maps to a testable technical solution.</div>
+            </div>
+          </li>
+
+          <li class="responsibility-item">
+            <div class="resp-num">03</div>
+            <div>
+              <div class="resp-title">To-Be Process Design</div>
+              <div class="resp-body">Design the future-state consolidated reporting architecture — creating BPMN process flows, data flow diagrams, and KPI framework definitions that replace the 7-spreadsheet system with a single real-time Power BI platform.</div>
+            </div>
+          </li>
+
+          <li class="responsibility-item">
+            <div class="resp-num">04</div>
+            <div>
+              <div class="resp-title">Agile Backlog & Sprint Management</div>
+              <div class="resp-body">Own the Jira backlog — writing user stories and acceptance criteria for the development team, managing sprint planning with the Tech Lead, and conducting daily standups to surface blockers and maintain delivery cadence.</div>
+            </div>
+          </li>
+
+          <li class="responsibility-item">
+            <div class="resp-num">05</div>
+            <div>
+              <div class="resp-title">UAT Governance & Sign-Off</div>
+              <div class="resp-body">Develop the UAT plan, coordinate testing with Operations Managers, track defects in Jira, and manage the formal sign-off process — ensuring the solution meets all 47 acceptance criteria before go-live.</div>
+            </div>
+          </li>
+
+          <li class="responsibility-item">
+            <div class="resp-num">06</div>
+            <div>
+              <div class="resp-title">Change Management & Stakeholder Comms</div>
+              <div class="resp-body">Manage the change control process — assessing impact of scope changes, producing weekly status reports for the Programme Director, and maintaining the RAID log throughout the 12-week delivery timeline.</div>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="ba-right">
+        <div class="section-label" style="margin-bottom:20px;">Project Timeline</div>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-phase">Week 1–2 · Discovery</div>
+            <div class="timeline-title">Stakeholder Workshops & As-Is Mapping</div>
+            <div class="timeline-body">Conduct 8 stakeholder interviews. Map current-state reporting workflows. Document 7 existing tools. Quantify pain points with data.</div>
+            <div class="timeline-tags">
+              <span class="tag">Visio</span>
+              <span class="tag">Confluence</span>
+              <span class="tag blue">Interviews</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-phase">Week 3–4 · Requirements</div>
+            <div class="timeline-title">BRD, FRS & RTM Documentation</div>
+            <div class="timeline-body">Author formal BRD and FRS. Define 47 functional requirements. Build RTM in Confluence. Gain sign-off from Operations Director.</div>
+            <div class="timeline-tags">
+              <span class="tag">BRD/FRS</span>
+              <span class="tag">RTM</span>
+              <span class="tag blue">Jira</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-phase">Week 5–8 · Build</div>
+            <div class="timeline-title">Agile Sprints — Power BI Platform Development</div>
+            <div class="timeline-body">Manage 2-week sprints with Data Engineering. Write user stories and acceptance criteria. Daily standups. Weekly progress reports.</div>
+            <div class="timeline-tags">
+              <span class="tag">Agile</span>
+              <span class="tag">Power BI</span>
+              <span class="tag green">Sprints</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-phase">Week 9–10 · Testing</div>
+            <div class="timeline-title">UAT Governance & Defect Management</div>
+            <div class="timeline-body">Run UAT with 12 Operations Managers. Track 23 defects in Jira. Manage defect resolution. Validate all 47 acceptance criteria.</div>
+            <div class="timeline-tags">
+              <span class="tag">UAT</span>
+              <span class="tag">Defect Tracking</span>
+              <span class="tag blue">Jira</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-phase">Week 11–12 · Go-Live</div>
+            <div class="timeline-title">Launch, Training & Lessons Learnt</div>
+            <div class="timeline-body">Manage go-live cutover. Deliver training for 45 users across 3 shifts. Produce lessons learnt report. Begin measuring KPI impact.</div>
+            <div class="timeline-tags">
+              <span class="tag green">Go-Live</span>
+              <span class="tag">Training</span>
+              <span class="tag blue">Handover</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     DELIVERABLES
+════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-label">BA Deliverables</div>
+  <h2 class="section-title">What Gets Produced</h2>
+  <p class="section-desc">
+    Six core artefacts the Business Analyst owns end-to-end — the tangible outputs
+    that prove BA value on any CV or portfolio.
+  </p>
+
+  <div class="deliverables-grid">
+    <div class="deliverable">
+      <div class="deliverable-icon">📋</div>
+      <div class="deliverable-title">Business Requirements Document (BRD)</div>
+      <div class="deliverable-body">47 functional requirements, stakeholder sign-off, version control in Confluence. The BA's primary deliverable.</div>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-icon">🔀</div>
+      <div class="deliverable-title">As-Is / To-Be Process Maps</div>
+      <div class="deliverable-body">BPMN swimlane diagrams in Visio documenting current-state and future-state fulfilment reporting workflows.</div>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-icon">🗂️</div>
+      <div class="deliverable-title">Requirements Traceability Matrix</div>
+      <div class="deliverable-body">RTM linking every business requirement to a technical solution, test case, and UAT sign-off in Confluence.</div>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-icon">✅</div>
+      <div class="deliverable-title">UAT Test Plan & Sign-Off</div>
+      <div class="deliverable-body">Full UAT governance pack — test scenarios, defect log in Jira, and formal sign-off documentation from Operations Director.</div>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-icon">📊</div>
+      <div class="deliverable-title">Power BI KPI Dashboard</div>
+      <div class="deliverable-body">Real-time fulfilment dashboard replacing 7 spreadsheets — pick rate, throughput, SLA status, defect rate, capacity utilisation.</div>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-icon">📝</div>
+      <div class="deliverable-title">Lessons Learnt Report</div>
+      <div class="deliverable-body">Post-project retrospective capturing what worked, what didn't, and recommendations for the 17 remaining UK fulfilment sites.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     IMPACT
+════════════════════════════════════════════════════════ -->
+<section class="impact-section">
+  <div class="section">
+    <div class="section-label">Projected Impact</div>
+    <h2 class="section-title">Results This Project Delivers</h2>
+    <p class="section-desc">
+      Measurable outcomes aligned directly to Amazon's operational excellence principle
+      and the customer-centric delivery promise.
+    </p>
+
+    <div class="impact-grid">
+      <div class="impact-cell">
+        <div class="impact-num" style="color:var(--amazon-orange);">35%</div>
+        <div class="impact-title">SLA Breach Reduction</div>
+        <div class="impact-body">Real-time capacity visibility eliminates reactive redeployment lag — directly protecting Amazon's delivery promise to customers.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num" style="color:#60A5FA;">4hrs</div>
+        <div class="impact-title">Daily Reporting Time Saved</div>
+        <div class="impact-body">Consolidating 7 manual spreadsheets into one live Power BI platform returns 4 hours per day to Operations Managers for higher-value work.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num" style="color:#4ADE80;">£2.4M</div>
+        <div class="impact-title">Projected Annual Saving</div>
+        <div class="impact-body">Combined labour efficiency gains, reduced SLA penalty costs, and overtime reduction across the fulfilment network.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num" style="color:var(--amazon-orange);">23min</div>
+        <div class="impact-title">Redeployment Lag Eliminated</div>
+        <div class="impact-body">Predictive capacity modelling shifts managers from reactive to proactive — removing the average 23-minute response lag entirely.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num" style="color:#60A5FA;">17</div>
+        <div class="impact-title">Sites for Rollout</div>
+        <div class="impact-body">The scalable framework built in this project is designed for deployment across all 17 UK Amazon fulfilment centres within 18 months.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num" style="color:#4ADE80;">100%</div>
+        <div class="impact-title">KPI Standardisation</div>
+        <div class="impact-body">Single source of truth eliminates inconsistent KPI definitions across shifts — every manager now works from identical, real-time data.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-name">HARRYNI VELUSAMY</div>
+  <div class="footer-role">Business Analyst · MBA (University of Greenwich) · London, UK</div>
+  <div style="margin-top:12px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+    <span class="tag">Power BI</span>
+    <span class="tag blue">Jira · Confluence</span>
+    <span class="tag green">Agile</span>
+    <span class="tag">Requirements Management</span>
+    <span class="tag blue">UAT Governance</span>
+    <span class="tag">Process Mapping</span>
+  </div>
+  <div class="footer-note">
+    Portfolio Project · Amazon Fulfilment Intelligence Platform · Business Analyst Role Showcase · 2026
+  </div>
+</footer>
+
+</body>
+</html>
